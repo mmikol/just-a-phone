@@ -1,0 +1,10 @@
+#!/bin/zsh
+# Tests the rules, then the app in a simulator of its own, new each time: Scripts/check [phone, like iPhone-17e]
+set -e
+cd ${0:A:h}/..
+swift test
+phone=$(xcrun simctl create "Dumbify check" com.apple.CoreSimulator.SimDeviceType.${1:-iPhone-17e})
+trap 'xcrun simctl shutdown $phone 2>/dev/null || true; xcrun simctl delete $phone' EXIT
+xcodebuild test -quiet -project Dumbify.xcodeproj -scheme Dumbify -destination "id=$phone" \
+  -derivedDataPath .build/xcode
+print "All passed."
