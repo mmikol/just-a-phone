@@ -1,9 +1,9 @@
 import Foundation
 
-/// What Dumbify keeps, where the app, the widget and the scheduler can all read it. Nothing leaves the phone.
+/// What Just a Phone keeps, where the app, the widget and the scheduler can all read it. Nothing leaves the phone.
 struct Storage {
     /// The app group's name, which whoever builds the project sets in Config.
-    static let group = Bundle.main.object(forInfoDictionaryKey: "DumbifyGroup") as? String ?? ""
+    static let group = Bundle.main.object(forInfoDictionaryKey: "JustAPhoneGroup") as? String ?? ""
 
     let defaults = UserDefaults(suiteName: Storage.group) ?? .standard
 

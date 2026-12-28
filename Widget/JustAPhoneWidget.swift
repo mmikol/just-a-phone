@@ -2,7 +2,7 @@ import SwiftUI
 import WidgetKit
 
 @main
-struct DumbifyWidget: Widget {
+struct JustAPhoneWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "apps", provider: Provider()) { entry in
             AppList(shortcuts: entry.shortcuts)

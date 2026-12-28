@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Builds Dumbify and installs it on the iPhone plugged in (unlocked, Developer Mode on).
+# Builds Just a Phone and installs it on the iPhone plugged in (unlocked, Developer Mode on).
 set -e
 cd ${0:A:h}/..
 [[ -f Config/Local.xcconfig ]] || { print "Copy Config/Local.example.xcconfig to Config/Local.xcconfig and set your team."; exit 1 }
@@ -13,6 +13,6 @@ for d in json.load(open(sys.argv[1]))["result"]["devices"]:
             and d.get("connectionProperties", {}).get("tunnelState") != "unavailable":
         print(h["udid"]); break' $json)
 [[ -n $id ]] || { print "No iPhone found. Plug it in, unlock it and tap Trust."; exit 1 }
-xcodebuild build -quiet -project Dumbify.xcodeproj -scheme Dumbify -configuration Release \
+xcodebuild build -quiet -project JustAPhone.xcodeproj -scheme JustAPhone -configuration Release \
   -destination "id=$id" -derivedDataPath .build/xcode -allowProvisioningUpdates
-xcrun devicectl device install app --device $id .build/xcode/Build/Products/Release-iphoneos/Dumbify.app
+xcrun devicectl device install app --device $id .build/xcode/Build/Products/Release-iphoneos/JustAPhone.app

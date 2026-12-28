@@ -92,10 +92,10 @@ final class Model {
 }
 
 #if DEBUG
-/// A run without Screen Time, for the simulator and the tests: `DUMBIFY_TRIAL` holds the wait in seconds, and
+/// A run without Screen Time, for the simulator and the tests: `JUSTAPHONE_TRIAL` holds the wait in seconds, and
 /// everything starts afresh. Not in the release.
 enum Trial {
-    static let wait = ProcessInfo.processInfo.environment["DUMBIFY_TRIAL"].flatMap(Double.init)
+    static let wait = ProcessInfo.processInfo.environment["JUSTAPHONE_TRIAL"].flatMap(Double.init)
     static var isOn: Bool { wait != nil }
 
     static func start(_ storage: Storage) {

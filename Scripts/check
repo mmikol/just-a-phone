@@ -3,8 +3,8 @@
 set -e
 cd ${0:A:h}/..
 swift test
-phone=$(xcrun simctl create "Dumbify check" com.apple.CoreSimulator.SimDeviceType.${1:-iPhone-17e})
+phone=$(xcrun simctl create "Just a Phone check" com.apple.CoreSimulator.SimDeviceType.${1:-iPhone-17e})
 trap 'xcrun simctl shutdown $phone 2>/dev/null || true; xcrun simctl delete $phone' EXIT
-xcodebuild test -quiet -project Dumbify.xcodeproj -scheme Dumbify -destination "id=$phone" \
+xcodebuild test -quiet -project JustAPhone.xcodeproj -scheme JustAPhone -destination "id=$phone" \
   -derivedDataPath .build/xcode
 print "All passed."

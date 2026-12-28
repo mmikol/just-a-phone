@@ -17,7 +17,7 @@ struct Blocker {
     /// The system takes no more exceptions than this; with one more it blocks nothing at all.
     static let mostAllowed = 50
 
-    private let store = ManagedSettingsStore(named: .init("dumbify"))
+    private let store = ManagedSettingsStore(named: .init("justaphone"))
 
     /// Makes the phone dumb or not, as `storage` says it is to be at `date`.
     func apply(_ storage: Storage = Storage(), at date: Date = .now) {

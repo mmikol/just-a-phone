@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import DumbifyCore
+@testable import JustAPhoneCore
 
 /// Chicago, where the clocks change on 8 March and 1 November 2026.
 let calendar: Calendar = {

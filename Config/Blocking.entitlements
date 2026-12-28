@@ -6,7 +6,7 @@
 	<true/>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>$(DUMBIFY_GROUP)</string>
+		<string>$(JUSTAPHONE_GROUP)</string>
 	</array>
 </dict>
 </plist>

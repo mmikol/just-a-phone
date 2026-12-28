@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import DumbifyCore
+@testable import JustAPhoneCore
 
 @Suite struct ShortcutTests {
     @Test func aLinkFindsItsShortcutAndNothingElse() throws {
@@ -8,7 +8,7 @@ import Testing
         for shortcut in list {
             #expect(Shortcut.named(by: try #require(shortcut.link), in: list) == shortcut)
         }
-        for link in ["dumbify://open/none", "dumbify://close/phone", "https://open/phone", "dumbify://open"] {
+        for link in ["justaphone://open/none", "justaphone://close/phone", "https://open/phone", "justaphone://open"] {
             #expect(Shortcut.named(by: try #require(URL(string: link)), in: list) == nil, "\(link)")
         }
     }

@@ -1,11 +1,11 @@
 import XCTest
 
-/// Dumbify as it is used, in a trial run that blocks nothing and waits four seconds.
-final class DumbifyUITests: XCTestCase {
+/// Just a Phone as it is used, in a trial run that blocks nothing and waits four seconds.
+final class JustAPhoneUITests: XCTestCase {
     @MainActor private func launch() -> XCUIApplication {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchEnvironment["DUMBIFY_TRIAL"] = "4"
+        app.launchEnvironment["JUSTAPHONE_TRIAL"] = "4"
         app.launch()
         return app
     }
@@ -103,8 +103,8 @@ final class DumbifyUITests: XCTestCase {
         let search = home.searchFields.firstMatch
         XCTAssertTrue(search.waitForExistence(timeout: 10))
         search.tap()
-        search.typeText("Dumbify")
-        let found = home.collectionViews.cells.matching(NSPredicate(format: "label CONTAINS 'Dumbify'")).firstMatch
+        search.typeText("Just a Phone")
+        let found = home.collectionViews.cells.matching(NSPredicate(format: "label CONTAINS 'Just a Phone'")).firstMatch
         XCTAssertTrue(found.waitForExistence(timeout: 10), home.debugDescription)
         found.tap()
         let add = home.buttons.matching(NSPredicate(format: "label CONTAINS 'Add Widget'")).firstMatch
@@ -125,9 +125,9 @@ final class DumbifyUITests: XCTestCase {
 
     @MainActor func testALinkOpensOnlyWhatIsListed() {
         let app = launch()
-        app.open(URL(string: "dumbify://open/nothing")!)
+        app.open(URL(string: "justaphone://open/nothing")!)
         XCTAssertTrue(app.staticTexts["state"].waitForExistence(timeout: 5))
-        app.open(URL(string: "dumbify://open/maps")!)
+        app.open(URL(string: "justaphone://open/maps")!)
         XCTAssertTrue(XCUIApplication(bundleIdentifier: "com.apple.Maps").wait(for: .runningForeground, timeout: 20))
     }
 }

@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import DumbifyCore
+@testable import JustAPhoneCore
 
 @Suite struct PlanTests {
     let noon = at(6, 1, 12)

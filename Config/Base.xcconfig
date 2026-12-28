@@ -1,6 +1,6 @@
 // The name under the icon. Change it here alone.
-DUMBIFY_NAME = Dumbify
+JUSTAPHONE_NAME = Just a Phone
 // To run it on your own iPhone, copy Local.example.xcconfig to Local.xcconfig and set your own team and id there.
-DUMBIFY_ID = io.github.mmikol.dumbify
+JUSTAPHONE_ID = io.github.mmikol.justaphone
 #include? "Local.xcconfig"
-DUMBIFY_GROUP = group.$(DUMBIFY_ID)
+JUSTAPHONE_GROUP = group.$(JUSTAPHONE_ID)

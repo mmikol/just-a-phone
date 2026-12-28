@@ -6,7 +6,7 @@ import Testing
     @Test func theProjectNamesNoTeam() throws {
         let root = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
             .deletingLastPathComponent()
-        let project = try String(contentsOf: root.appending(path: "Dumbify.xcodeproj/project.pbxproj"), encoding: .utf8)
+        let project = try String(contentsOf: root.appending(path: "JustAPhone.xcodeproj/project.pbxproj"), encoding: .utf8)
         #expect(!project.contains("DEVELOPMENT_TEAM"))
         #expect(try String(contentsOf: root.appending(path: ".gitignore"), encoding: .utf8)
             .contains("Config/Local.xcconfig"))

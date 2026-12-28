@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct DumbifyApp: App {
+struct JustAPhoneApp: App {
     @State private var model = Model()
     @Environment(\.scenePhase) private var phase
     @Environment(\.openURL) private var openURL

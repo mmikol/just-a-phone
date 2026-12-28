@@ -20,17 +20,17 @@ public struct Shortcut: Codable, Hashable, Identifiable, Sendable {
         return url
     }
 
-    /// The link a widget opens Dumbify with, which then opens the app: it names the shortcut, never an address, so that
+    /// The link a widget opens Just a Phone with, which then opens the app: it names the shortcut, never an address, so that
     /// a link from elsewhere opens nothing that is not on the list.
     public var link: URL? {
         var parts = URLComponents()
-        (parts.scheme, parts.host, parts.path) = ("dumbify", "open", "/" + id)
+        (parts.scheme, parts.host, parts.path) = ("justaphone", "open", "/" + id)
         return parts.url
     }
 
     /// The shortcut of `list` that `link` names.
     public static func named(by link: URL, in list: [Shortcut]) -> Shortcut? {
-        guard link.scheme == "dumbify", link.host() == "open" else { return nil }
+        guard link.scheme == "justaphone", link.host() == "open" else { return nil }
         return list.first { $0.id == link.lastPathComponent }
     }
 

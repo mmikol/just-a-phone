@@ -1,3 +1,3 @@
 // Copy to Local.xcconfig, which git ignores.
 DEVELOPMENT_TEAM = ABCDE12345
-DUMBIFY_ID = com.example.dumbify
+JUSTAPHONE_ID = com.example.justaphone

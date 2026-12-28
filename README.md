@@ -1,8 +1,8 @@
-# Dumbify
+# Just a Phone
 
 Makes an iPhone a dumb phone: every app is blocked but the ones you choose, and your home screen is a list of words.
 
-![Off, turning off, and the widget](Pictures/dumbify.png)
+![Off, turning off, and the widget](Pictures/just-a-phone.png)
 
 - **One switch.** On, it blocks all apps but yours, and websites if you like, through Apple's Screen Time.
 - **Schedules.** Dumb from nine to five, or every night.
@@ -16,11 +16,11 @@ It collects nothing and has no network code. Everything it keeps stays on the ph
 - iOS lets no app replace the home screen or remove other apps.
 - Apps on Screen Time's Always Allowed list (Settings > Screen Time > Always Allowed) may stay open, Messages and Maps
   among them. Take them off that list to have them blocked.
-- You can always get out: delete Dumbify, or take away its Screen Time permission in Settings.
-- A tap in the widget opens Dumbify for a moment before your app: iOS has a widget open no other app directly. Most of
+- You can always get out: delete Just a Phone, or take away its Screen Time permission in Settings.
+- A tap in the widget opens Just a Phone for a moment before your app: iOS has a widget open no other app directly. Most of
   Apple's apps have no documented address, so one may stop opening after an iOS update.
 
-**Allow Phone and Messages before you turn it on**, and make a test call. Do not rely on Dumbify where a missed call or
+**Allow Phone and Messages before you turn it on**, and make a test call. Do not rely on Just a Phone where a missed call or
 message would matter.
 
 ## Build it
@@ -29,7 +29,7 @@ You need Xcode (built here with 27.3), an iPhone with iOS 17 or later, and a pai
 uses the Family Controls capability.
 
 1. Copy `Config/Local.example.xcconfig` to `Config/Local.xcconfig` and set your team and an id of your own.
-2. Plug in the iPhone and run `Scripts/phone`, or open `Dumbify.xcodeproj` and run it.
+2. Plug in the iPhone and run `Scripts/phone`, or open `JustAPhone.xcodeproj` and run it.
 
 To put a build on TestFlight or the App Store you also need
 [Apple's approval to distribute Family Controls](https://developer.apple.com/contact/request/family-controls-distribution).
@@ -37,7 +37,7 @@ To put a build on TestFlight or the App Store you also need
 ## Work on it
 
 `Scripts/check` runs the tests of the rules and of the app in a simulator. The app's tests use a trial run
-(`DUMBIFY_TRIAL`, debug builds only) that blocks nothing: real blocking can only be checked on an iPhone.
+(`JUSTAPHONE_TRIAL`, debug builds only) that blocks nothing: real blocking can only be checked on an iPhone.
 
 | Folder | What is in it |
 | --- | --- |
@@ -50,4 +50,4 @@ To put a build on TestFlight or the App Store you also need
 
 ## Licence
 
-[MIT](LICENSE). Not connected with any other app called Dumbify.
+[MIT](LICENSE).
